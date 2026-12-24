@@ -1,0 +1,159 @@
+/* Séoline : Korean Romantic × Soft Editorial */
+:root {
+  --rose-poudre: #E8B4C0;
+  --rose-poudre-doux: #F6DDE3;
+  --baby-pink: #FCEFF2;
+  --blanc-casse: #FBF8F6;
+  --lavande: #E9E3F5;
+  --lavande-profonde: #CFC3E6;
+  --prune: #4A3B52;
+  --prune-doux: #7A6A82;
+  --ombre: 0 6px 22px rgba(74, 59, 82, 0.07);
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --coreen: "Apple SD Gothic Neo", "Malgun Gothic", var(--sans);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--blanc-casse);
+  color: var(--prune);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 8%, var(--baby-pink) 0, transparent 38%),
+    radial-gradient(circle at 92% 30%, var(--lavande) 0, transparent 34%),
+    var(--blanc-casse);
+  min-height: 100vh;
+}
+
+/* Fleurs de cerisier discrètes en filigrane */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23E8B4C0'%3E%3Cpath d='M30 22c3-6 11-6 13 0 2-6 10-6 13 0-6 2-6 9-1 12-6 3-11 6-12 1-1 5-6 2-12-1 5-3 5-10-1-12z'/%3E%3Cpath d='M118 98c3-6 11-6 13 0 2-6 10-6 13 0-6 2-6 9-1 12-6 3-11 6-12 1-1 5-6 2-12-1 5-3 5-10-1-12z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.app {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 96px);
+}
+
+.view { animation: fondu 420ms ease-out both; }
+@keyframes fondu { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Typographie */
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; letter-spacing: 0.01em; }
+h1 { font-size: 30px; }
+h2 { font-size: 20px; }
+h3 { font-size: 17px; }
+.eyebrow { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--prune-doux); margin: 0 0 6px; }
+.coreen { font-family: var(--coreen); }
+.petit { font-size: 13px; color: var(--prune-doux); line-height: 1.5; }
+.coeur { color: var(--rose-poudre); font-size: 14px; }
+
+.entete { margin: 6px 0 22px; }
+.entete p { margin: 6px 0 0; color: var(--prune-doux); font-size: 15px; }
+
+/* Cartes */
+.carte {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(232, 180, 192, 0.35);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--ombre);
+  margin-bottom: 14px;
+}
+.carte.lavande { background: linear-gradient(160deg, rgba(233, 227, 245, 0.95), rgba(255, 255, 255, 0.8)); }
+.carte.rose { background: linear-gradient(160deg, rgba(246, 221, 227, 0.95), rgba(255, 255, 255, 0.8)); }
+
+.salutation { text-align: center; padding: 26px 20px 22px; }
+.salutation .hangul { font-size: 34px; margin: 8px 0 4px; font-family: var(--coreen); }
+.salutation .traduction { color: var(--prune-doux); font-size: 15px; }
+
+.phrase { font-family: var(--serif); font-size: 18px; line-height: 1.5; font-style: italic; }
+.phrase.vide { color: var(--prune-doux); font-style: normal; font-family: var(--sans); font-size: 15px; }
+
+.disponible {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--prune-doux);
+  border-top: 1px dashed rgba(122, 106, 130, 0.3);
+  margin-top: 14px; padding-top: 12px;
+}
+.pastille {
+  display: inline-block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--lavande); color: var(--prune); padding: 4px 9px; border-radius: 999px;
+}
+
+/* Accès rapides */
+.acces { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.acces a {
+  display: block; text-decoration: none; color: var(--prune);
+  background: rgba(255, 255, 255, 0.78); border-radius: 18px; padding: 16px;
+  box-shadow: var(--ombre); border: 1px solid rgba(233, 227, 245, 0.9);
+  transition: transform 180ms ease;
+}
+.acces a:active { transform: scale(0.98); }
+.acces strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; }
+.acces span { font-size: 12px; color: var(--prune-doux); }
+
+/* Réglages discrets */
+.lien-discret {
+  background: none; border: none; padding: 4px 0; color: var(--prune-doux);
+  font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.champ {
+  width: 100%; font: inherit; font-size: 16px; color: var(--prune);
+  background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(232, 180, 192, 0.7);
+  border-radius: 14px; padding: 12px 14px; margin-top: 10px; resize: none;
+}
+.champ:focus { outline: none; border-color: var(--rose-poudre); box-shadow: 0 0 0 3px rgba(232, 180, 192, 0.25); }
+.bouton {
+  font: inherit; font-size: 15px; color: var(--prune); cursor: pointer;
+  background: var(--lavande); border: none; border-radius: 999px; padding: 10px 18px; margin-top: 10px;
+}
+.bouton:active { background: var(--lavande-profonde); }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.puce {
+  font: inherit; font-size: 14px; cursor: pointer; color: var(--prune-doux);
+  background: transparent; border: 1px solid rgba(122, 106, 130, 0.35); border-radius: 999px; padding: 7px 13px;
+}
+.puce[aria-pressed="true"] { background: var(--rose-poudre-doux); border-color: var(--rose-poudre); color: var(--prune); }
+
+/* Barre de navigation */
+.tabbar {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom) + 10px);
+  width: calc(100% - 24px); max-width: 536px;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px;
+  padding: 8px 6px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-radius: 24px; border: 1px solid rgba(232, 180, 192, 0.4);
+  box-shadow: 0 10px 30px rgba(74, 59, 82, 0.12);
+  z-index: 10;
+}
+.tabbar a {
+  text-align: center; text-decoration: none; color: var(--prune-doux);
+  font-size: 10.5px; letter-spacing: 0.01em; padding: 8px 2px; border-radius: 16px;
+  transition: background 200ms ease, color 200ms ease;
+}
+.tabbar a[aria-current="page"] { background: var(--rose-poudre-doux); color: var(--prune); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .view, .acces a { animation: none; transition: none; }
+}

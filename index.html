@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Séoline</title>
+  <meta name="claude:search" content="Séoline est une application personnelle de révision du coréen pour iPhone. On y trouve un accueil avec une salutation coréenne du jour, une phrase personnelle et des accès rapides, et six rubriques : Réviser, Écriture, Mes mots, Professeur et Progression. Style romantique et éditorial, tons rose poudré et lavande. Autres noms : app de coréen, carnet de vocabulaire coréen, PWA d'apprentissage des langues.">
+  <meta name="theme-color" content="#FBF8F6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Séoline">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <main id="view" class="view" aria-live="polite"></main>
+    <nav class="tabbar" aria-label="Rubriques principales">
+      <a href="#accueil" data-tab="accueil">Accueil</a>
+      <a href="#reviser" data-tab="reviser">Réviser</a>
+      <a href="#ecriture" data-tab="ecriture">Écriture</a>
+      <a href="#mes-mots" data-tab="mes-mots">Mes mots</a>
+      <a href="#professeur" data-tab="professeur">Professeur</a>
+      <a href="#progression" data-tab="progression">Progression</a>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
