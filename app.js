@@ -3,10 +3,12 @@ import { SALUTATIONS } from "./lexicon.js";
 import { initialiserLexique, exporterDonnees, preparerFusion, appliquerFusion, verifierIntegrite, GROUPES } from "./lexique.js";
 import { lire } from "./db.js";
 import * as mesMots from "./mesmots.js";
+import { prononcer } from "./audio.js";
 import * as reviser from "./revision.js";
 import * as ecriture from "./ecriture.js";
 import * as professeur from "./professeur.js";
 import * as progression from "./progression.js";
+import * as conversation from "./conversation.js";
 
 const RUBRIQUES = [
   { id: "accueil", nom: "Accueil", etape: null, icone: "🌸" },
@@ -114,6 +116,10 @@ function pageAccueil() {
       <p class="eyebrow">Salutation du jour <span class="emoji" aria-hidden="true">🇰🇷</span></p>
       <p class="hangul coreen">${echapper(sal.hangul)}</p>
       <p class="traduction">${echapper(sal.francais)}</p>
+      <div class="mot-actions" style="margin-top:10px">
+        <button class="bouton petit-bouton" type="button" id="son-salutation" aria-label="Écouter la salutation">🔊 Écouter</button>
+        <span class="petit" id="message-salutation" role="status"></span>
+      </div>
     </section>
 
     <section class="carte rose" aria-label="Phrase personnalisée">
@@ -135,23 +141,15 @@ function pageAccueil() {
       ${editionAcces ? `<p class="petit acces-note">Touchez jusqu'à ${ACCES_MAX} rubriques.${messageAcces ? ` <strong>${echapper(messageAcces)}</strong>` : ""}</p>` : ""}
     </section>
 
-    <section class="carte aperçu" aria-label="Révision du jour">
-      <h2>Révision du jour <span class="emoji" aria-hidden="true">📖</span></h2>
-      <p class="petit" style="margin-top:8px">Ouvrez Réviser pour une séance mélangée, préparée à partir de vos résultats.</p>
-    </section>
-
-    <section class="carte lavande" aria-label="Progression">
-      <h2>Ma progression <span class="emoji" aria-hidden="true">🌷</span></h2>
-      <p class="petit" style="margin-top:8px">Vos totaux, votre temps réel et votre historique sont dans Progression.</p>
-    </section>
-
-    <section class="carte" aria-label="Calendrier de révision">
-      <h2>Calendrier de révision <span class="emoji" aria-hidden="true">🗓️</span></h2>
-      <p class="petit" style="margin-top:8px">Seuls les jours avec au moins une réponse enregistrée sont marqués.</p>
-    </section>`;
+`;
 }
 
 function brancherAccueil() {
+  document.getElementById("son-salutation")?.addEventListener("click", async () => {
+    const r = await prononcer(salutationDuJour().hangul);
+    const m = document.getElementById("message-salutation");
+    if (m) m.textContent = r.ok ? "" : r.message;
+  });
   const bouton = document.getElementById("modifier-phrase");
   const form = document.getElementById("form-phrase");
   const affichee = document.getElementById("phrase-affichee");
@@ -375,6 +373,7 @@ async function render() {
   // Quitter Réviser ou Écriture arrête la séance en cours ; les réponses déjà données restent enregistrées.
   if (r.id !== "reviser") reviser.arreter();
   if (r.id !== "ecriture") ecriture.arreter();
+  if (r.id !== "professeur") conversation.arreter();
   document.title = r.id === "accueil" ? "Séoline" : `${r.nom} · Séoline`;
   if (r.id !== "accueil") { editionAcces = false; messageAcces = ""; }
   vue.onclick = null; vue.onsubmit = null; vue.oninput = null; vue.onchange = null;

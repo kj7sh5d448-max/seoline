@@ -18,7 +18,15 @@ export const ACTIVITES = {
   "ecriture-1": "Écriture · repassage",
   "ecriture-2": "Écriture · autonome",
   "ecriture-3": "Écriture · contrôle mélangé",
+  "conversation": "Conversation avec mon Professeur",
 };
+
+// Nom affiché pour une activité, y compris les notions de grammaire (« grammaire:<notion> »).
+export function nomActivite(k) {
+  if (ACTIVITES[k]) return ACTIVITES[k];
+  if (String(k).startsWith("grammaire:")) return `Grammaire · ${String(k).slice(10).replaceAll("-", " ")}`;
+  return k;
+}
 
 const maintenant = () => new Date().toISOString();
 const identifiant = (p) => `${p}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;

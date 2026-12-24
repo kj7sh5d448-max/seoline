@@ -351,7 +351,7 @@ function brancher(vue, q) {
 
 function afficherMenu(vue) {
   const boutons = Object.entries(ACTIVITES)
-    .filter(([k]) => !k.startsWith("ecriture"))
+    .filter(([k]) => !k.startsWith("ecriture") && k !== "conversation")
     .map(([k, nom]) => {
       if (k === "revision-jour") {
         return `<section class="carte">

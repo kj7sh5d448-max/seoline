@@ -202,11 +202,6 @@ h3 { font-size: 17px; }
 .retour.faux { background: var(--rose-poudre-doux); }
 .morceaux { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .phrase-construite { min-height: 2.2em; font-size: 20px; color: var(--prune); border-bottom: 1px dashed var(--rose-poudre); padding-bottom: 6px; }
-.tracage { position: relative; height: 180px; margin-top: 12px; border-radius: 18px; background: var(--blanc-casse); border: 1px solid var(--rose-poudre-doux); overflow: hidden; }
-.tracage .modele { position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; color: rgba(74,59,82,.16); font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; user-select: none; pointer-events: none; }
-.tracage canvas { position: absolute; inset: 0; touch-action: none; }
-.cases { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0; }
-.case { width: 56px; height: 64px; font-size: 30px; text-align: center; border-radius: 14px; border: 1px solid var(--rose-poudre); background: #fff; color: var(--prune); font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
 .calendrier-entete { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: var(--prune); }
 .grille-jours { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
 .entete-jour { font-size: 12px; color: var(--prune-doux); }
@@ -221,3 +216,20 @@ h3 { font-size: 17px; }
 .tableau { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; color: var(--prune); }
 .tableau th, .tableau td { padding: 8px 4px; text-align: left; border-bottom: 1px solid rgba(232,180,192,.35); }
 .activite { margin-top: 14px; }
+
+/* ---------- Reconstruction du Hangul (Écriture) ---------- */
+.francais-cible { font-size: 20px; margin: 8px 0 4px; color: var(--prune); }
+.blocs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 6px; }
+.bloc, .bloc-fixe { min-width: 58px; min-height: 66px; display: grid; place-items: center; border-radius: 16px; font-size: 36px; font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: var(--prune); background: var(--blanc-casse); border: 1px solid var(--rose-poudre-doux); }
+.bloc.actif { border: 2px solid var(--rose-poudre); background: #fff; }
+.bloc.fait { background: var(--lavande); }
+.bloc-fixe { min-width: auto; background: none; border: none; font-size: 28px; }
+.modele-bloc { color: rgba(74,59,82,.22); }
+.apercu-bloc { text-align: center; font-size: 44px; min-height: 1.4em; margin: 10px 0; color: var(--prune); font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+.slots { display: flex; gap: 8px; justify-content: center; }
+.slot { font: inherit; font-size: 15px; min-width: 84px; min-height: 52px; border-radius: 14px; border: 1px dashed var(--rose-poudre); background: transparent; color: var(--prune-doux); cursor: pointer; font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+.slot.plein { border: 1px solid var(--rose-poudre); background: #fff; color: var(--prune); font-size: 26px; }
+.composants { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.comp { font-size: 22px; width: 52px; height: 52px; border-radius: 16px; border: none; background: var(--lavande); color: var(--prune); cursor: pointer; font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; touch-action: manipulation; }
+.comp:active, .slot:active { transform: scale(.96); }
+button:disabled { opacity: .45; }

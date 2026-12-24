@@ -1,5 +1,5 @@
 // Progression : totaux, temps réel, périodes, historiques et calendrier des jours travaillés.
-import { statistiques, analyserMots, resumePeriode, detailJour, jourLocal, ACTIVITES } from "./suivi.js";
+import { statistiques, analyserMots, resumePeriode, detailJour, jourLocal, nomActivite } from "./suivi.js";
 import { enTete, echapper, formaterDuree } from "./ui.js";
 
 let decalageMois = 0;     // 0 = mois en cours
@@ -47,7 +47,7 @@ async function detailChoisi() {
   if (!jourChoisi) return "";
   const d = await detailJour(jourChoisi);
   const lignes = d.sessions.length
-    ? d.sessions.map((s) => `<li>${echapper(ACTIVITES[s.activite] ?? s.activite)} · ${formaterDuree(s.duree_ms || 0)} · ${s.reponses} réponse(s)</li>`).join("")
+    ? d.sessions.map((s) => `<li>${echapper(nomActivite(s.activite))} · ${formaterDuree(s.duree_ms || 0)} · ${s.reponses} réponse(s)</li>`).join("")
     : "<li>Aucune séance ce jour.</li>";
   return `<section class="carte"><h2>Détail du ${echapper(jourChoisi)}</h2>
     <p class="petit">${d.reponses} réponse(s) enregistrée(s).</p>
@@ -70,7 +70,7 @@ export async function afficher(vue) {
     <tr><th scope="row">${echapper(nom)}</th><td>${p.reponses}</td><td>${pourcent(p.taux)}</td><td>${formaterDuree(p.duree)}</td></tr>`).join("");
 
   const sessions = stats.sessions.slice(0, 10).map((s) => `
-    <li>${echapper(new Date(s.debut).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }))} · ${echapper(ACTIVITES[s.activite] ?? s.activite)} · ${formaterDuree(s.duree_ms || 0)} · ${s.reponses} réponse(s)</li>`).join("");
+    <li>${echapper(new Date(s.debut).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }))} · ${echapper(nomActivite(s.activite))} · ${formaterDuree(s.duree_ms || 0)} · ${s.reponses} réponse(s)</li>`).join("");
   const controles = stats.controles.slice(0, 10).map((c) => `
     <li>${echapper(new Date(c.date).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }))} · note ${c.note} / ${c.sur}</li>`).join("");
 

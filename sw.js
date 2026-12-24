@@ -1,5 +1,5 @@
 // Service worker de Séoline : l'application fonctionne hors ligne après un premier chargement.
-const VERSION = "seoline-v5"; // à chaque mise à jour des fichiers, changer ce numéro
+const VERSION = "seoline-v7"; // à chaque mise à jour des fichiers, changer ce numéro
 const BASE = new URL("./", self.location).href;
 const COQUILLE = [
   "./",
@@ -17,6 +17,8 @@ const COQUILLE = [
   "ecriture.js",
   "professeur.js",
   "progression.js",
+  "grammaire.js",
+  "conversation.js",
   "seoline_seed.json",
   "manifest.webmanifest",
   "icon-180-v2.png",

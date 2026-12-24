@@ -1,6 +1,6 @@
 // Mes mots : le lexique complet, classé par semaine et par Expressions K-drama.
 import { GROUPES, listerMots, rechercherMots, trouverOriginel, suggererGroupe, ajouterMot, modifierMot, supprimerMot, normaliser } from "./lexique.js";
-import { prononcer } from "./audio.js";
+import { prononcer, voixCoreennes, choisirVoix, voixChoisieId } from "./audio.js";
 import { enTete, echapper } from "./ui.js";
 
 let recherche = "";
@@ -14,11 +14,10 @@ const ORDRE = Object.keys(GROUPES);
 const sousNom = (m) => m.romanisation ? `<span class="rom">${echapper(m.romanisation)}</span>` : "";
 
 function carteMot(m, protege) {
-  const badge = protege ? `<span class="puce">initial</span>` : `<span class="puce">ajouté</span>`;
   return `
     <li class="mot">
       <div class="mot-texte">
-        <p class="mot-fr">${echapper(m.francais)} ${badge}</p>
+        <p class="mot-fr">${echapper(m.francais)}</p>
         <p class="mot-ko" lang="ko">${echapper(m.hangul)}</p>
         ${sousNom(m)}
       </div>
@@ -83,6 +82,12 @@ export async function afficher(vue) {
     .concat(ORDRE.map((g) => `<option value="${g}" ${filtre === g ? "selected" : ""}>${echapper(GROUPES[g].libelle)}</option>`))
     .join("");
 
+  const voix = await voixCoreennes();
+  const choisie = voixChoisieId(voix);
+  const optionsVoix = voix.length
+    ? voix.map((v) => `<option value="${echapper(v.voiceURI)}" ${v.voiceURI === choisie ? "selected" : ""}>${echapper(v.name)} (${echapper(v.lang)})</option>`).join("")
+    : `<option>Aucune voix coréenne</option>`;
+
   vue.innerHTML = `
     ${enTete("Vocabulaire", "Mes mots 📚", `${toutes.length} mots et expressions. Les mots initiaux sont protégés ; vos ajouts sont modifiables.`)}
     <section class="carte">
@@ -93,6 +98,12 @@ export async function afficher(vue) {
         <select class="champ" id="filtre">${options}</select>
       </label>
       <p class="petit" id="message-audio" role="status" style="margin-top:10px">${echapper(messageAudio)}</p>
+    </section>
+    <section class="carte">
+      <label>Voix coréenne
+        <select class="champ" id="voix">${optionsVoix}</select>
+      </label>
+      <p class="petit" style="margin-top:6px">${voix.length ? "Choisissez la voix ko-KR qui vous plaît (une voix féminine est proposée par défaut si elle est installée)." : "Aucune voix coréenne n'est installée sur cet iPhone. Réglages › Accessibilité › Contenu énoncé › Voix › Coréen."}</p>
     </section>
     ${sections || `<section class="carte"><p>Aucun mot ne correspond à la recherche.</p></section>`}
     <section class="carte">
@@ -142,6 +153,7 @@ export async function afficher(vue) {
   };
 
   vue.onchange = async (e) => {
+    if (e.target.id === "voix") { choisirVoix(e.target.value); messageAudio = "Voix enregistrée."; await afficher(vue); return; }
     if (e.target.id === "filtre") { filtre = e.target.value; await afficher(vue); }
     if (e.target.name === "francais" && e.target.form?.dataset.form === "ajout") {
       suggestion = await suggererGroupe(e.target.value);
