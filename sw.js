@@ -1,5 +1,5 @@
 // Service worker de Séoline : l'application fonctionne hors ligne après un premier chargement.
-const VERSION = "seoline-v2"; // à chaque mise à jour des fichiers, changer ce numéro
+const VERSION = "seoline-v3"; // à chaque mise à jour des fichiers, changer ce numéro
 const BASE = new URL("./", self.location).href;
 const COQUILLE = [
   "./",
@@ -8,9 +8,9 @@ const COQUILLE = [
   "app.js",
   "lexicon.js",
   "manifest.webmanifest",
-  "icon-180.png",
-  "icon-192.png",
-  "icon-512.png",
+  "icon-180-v2.png",
+  "icon-192-v2.png",
+  "icon-512-v2.png",
 ];
 
 self.addEventListener("install", (event) => {
