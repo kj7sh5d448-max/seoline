@@ -40,9 +40,9 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.35;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23E8B4C0'%3E%3Cpath d='M30 22c3-6 11-6 13 0 2-6 10-6 13 0-6 2-6 9-1 12-6 3-11 6-12 1-1 5-6 2-12-1 5-3 5-10-1-12z'/%3E%3Cpath d='M118 98c3-6 11-6 13 0 2-6 10-6 13 0-6 2-6 9-1 12-6 3-11 6-12 1-1 5-6 2-12-1 5-3 5-10-1-12z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 160px 160px;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22 viewBox=%220 0 260 260%22%3E%3Cg transform=%22translate(52 58) rotate(12) scale(0.95)%22%3E%3Cpath transform=%22rotate(0)%22 d=%22M0 0 C-13 -9 -15 -29 -6 -35 C-3 -37 -1 -32 0 -29 C1 -32 3 -37 6 -35 C15 -29 13 -9 0 0Z%22 fill=%22%23E8B4C0%22 opacity=%22.78%22/%3E%3Cpath transform=%22rotate(72)%22 d=%22M0 0 C-13 -9 -15 -29 -6 -35 C-3 -37 -1 -32 0 -29 C1 -32 3 -37 6 -35 C15 -29 13 -9 0 0Z%22 fill=%22%23E8B4C0%22 opacity=%22.78%22/%3E%3Cpath transform=%22rotate(144)%22 d=%22M0 0 C-13 -9 -15 -29 -6 -35 C-3 -37 -1 -32 0 -29 C1 -32 3 -37 6 -35 C15 -29 13 -9 0 0Z%22 fill=%22%23E8B4C0%22 opacity=%22.78%22/%3E%3Cpath transform=%22rotate(216)%22 d=%22M0 0 C-13 -9 -15 -29 -6 -35 C-3 -37 -1 -32 0 -29 C1 -32 3 -37 6 -35 C15 -29 13 -9 0 0Z%22 fill=%22%23E8B4C0%22 opacity=%22.78%22/%3E%3Cpath transform=%22rotate(288)%22 d=%22M0 0 C-13 -9 -15 -29 -6 -35 C-3 -37 -1 -32 0 -29 C1 -32 3 -37 6 -35 C15 -29 13 -9 0 0Z%22 fill=%22%23E8B4C0%22 opacity=%22.78%22/%3E%3Ccircle r=%223.2%22 fill=%22%23F6DDE3%22/%3E%3Ccircle r=%221.2%22 fill=%22%23FFFFFF%22/%3E%3C/g%3E%3Cg transform=%22translate(198 206) rotate(-20) scale(0.7)%22%3E%3Cpath transform=%22rotate(0)%22 d=%22M0 0 C-13 -9 -15 -29 -6 -35 C-3 -37 -1 -32 0 -29 C1 -32 3 -37 6 -35 C15 -29 13 -9 0 0Z%22 fill=%22%23E8B4C0%22 opacity=%22.78%22/%3E%3Cpath transform=%22rotate(72)%22 d=%22M0 0 C-13 -9 -15 -29 -6 -35 C-3 -37 -1 -32 0 -29 C1 -32 3 -37 6 -35 C15 -29 13 -9 0 0Z%22 fill=%22%23E8B4C0%22 opacity=%22.78%22/%3E%3Cpath transform=%22rotate(144)%22 d=%22M0 0 C-13 -9 -15 -29 -6 -35 C-3 -37 -1 -32 0 -29 C1 -32 3 -37 6 -35 C15 -29 13 -9 0 0Z%22 fill=%22%23E8B4C0%22 opacity=%22.78%22/%3E%3Cpath transform=%22rotate(216)%22 d=%22M0 0 C-13 -9 -15 -29 -6 -35 C-3 -37 -1 -32 0 -29 C1 -32 3 -37 6 -35 C15 -29 13 -9 0 0Z%22 fill=%22%23E8B4C0%22 opacity=%22.78%22/%3E%3Cpath transform=%22rotate(288)%22 d=%22M0 0 C-13 -9 -15 -29 -6 -35 C-3 -37 -1 -32 0 -29 C1 -32 3 -37 6 -35 C15 -29 13 -9 0 0Z%22 fill=%22%23E8B4C0%22 opacity=%22.78%22/%3E%3Ccircle r=%223.2%22 fill=%22%23F6DDE3%22/%3E%3Ccircle r=%221.2%22 fill=%22%23FFFFFF%22/%3E%3C/g%3E%3Cpath transform=%22translate(196 52) rotate(16) scale(1.5)%22 d=%22M0 3 C-2 0 -5 -1 -5 -3.5 C-5 -6 -2 -7 0 -5 C2 -7 5 -6 5 -3.5 C5 -1 2 0 0 3Z%22 fill=%22%23CFC3E6%22 opacity=%22.8%22/%3E%3Cpath transform=%22translate(56 208) rotate(-10) scale(1.3)%22 d=%22M0 3 C-2 0 -5 -1 -5 -3.5 C-5 -6 -2 -7 0 -5 C2 -7 5 -6 5 -3.5 C5 -1 2 0 0 3Z%22 fill=%22%23CFC3E6%22 opacity=%22.8%22/%3E%3C/svg%3E");
+  background-size: 260px 260px;
 }
 
 .app {
@@ -50,7 +50,7 @@ body::before {
   max-width: 560px;
   margin: 0 auto;
   min-height: 100vh;
-  padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 96px);
+  padding: calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 132px);
 }
 
 .view { animation: fondu 420ms ease-out both; }
@@ -99,17 +99,34 @@ h3 { font-size: 17px; }
   background: var(--lavande); color: var(--prune); padding: 4px 9px; border-radius: 999px;
 }
 
-/* Accès rapides */
+/* Bienvenue */
+.accueil-bienvenue { text-align: center; padding: 8px 4px 20px; }
+.accueil-date {
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--prune-doux); margin: 0 0 10px;
+}
+.accueil-titre { font-family: var(--serif); font-size: 34px; font-weight: 500; line-height: 1.2; margin: 0; }
+.accueil-invitation { margin: 10px 0 0; color: var(--prune-doux); font-size: 15px; line-height: 1.5; }
+
+/* Accès rapides : une seule grille, dans les deux modes */
+.acces-bloc { margin-bottom: 14px; }
+.acces-entete { display: flex; align-items: center; justify-content: space-between; margin: 6px 4px 10px; }
+.acces-entete .eyebrow { margin: 0; }
+.acces-entete .lien-discret { margin: 0; }
 .acces { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.acces a {
-  display: block; text-decoration: none; color: var(--prune);
+.acces-tuile {
+  display: block; width: 100%; text-align: left; text-decoration: none; color: var(--prune);
+  font: inherit; cursor: pointer;
   background: rgba(255, 255, 255, 0.78); border-radius: 18px; padding: 16px;
   box-shadow: var(--ombre); border: 1px solid rgba(233, 227, 245, 0.9);
-  transition: transform 180ms ease;
+  transition: transform 180ms ease, background 200ms ease;
 }
-.acces a:active { transform: scale(0.98); }
-.acces strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; }
-.acces span { font-size: 12px; color: var(--prune-doux); }
+.acces-tuile:active { transform: scale(0.98); }
+.acces-tuile .emoji { display: block; font-size: 22px; margin-bottom: 6px; }
+.acces-tuile strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; }
+.acces-tuile > span:last-child { font-size: 12px; color: var(--prune-doux); }
+.acces-tuile[aria-pressed="true"] { background: var(--rose-poudre-doux); border-color: var(--rose-poudre); }
+.acces-note { margin: 10px 4px 0; }
 
 /* Réglages discrets */
 .lien-discret {
@@ -152,6 +169,8 @@ h3 { font-size: 17px; }
   font-size: 10.5px; letter-spacing: 0.01em; padding: 8px 2px; border-radius: 16px;
   transition: background 200ms ease, color 200ms ease;
 }
+.tabbar .ico { display: block; font-size: 17px; line-height: 1.25; margin-bottom: 2px; }
+.emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
 .tabbar a[aria-current="page"] { background: var(--rose-poudre-doux); color: var(--prune); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {

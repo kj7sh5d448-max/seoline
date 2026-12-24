@@ -2,12 +2,12 @@
 import { SALUTATIONS } from "./lexicon.js";
 
 const RUBRIQUES = [
-  { id: "accueil", nom: "Accueil", etape: null },
-  { id: "reviser", nom: "Réviser", etape: 4 },
-  { id: "ecriture", nom: "Écriture", etape: 5 },
-  { id: "mes-mots", nom: "Mes mots", etape: 3 },
-  { id: "professeur", nom: "Professeur", etape: 7 },
-  { id: "progression", nom: "Progression", etape: 7 },
+  { id: "accueil", nom: "Accueil", etape: null, icone: "🌸" },
+  { id: "reviser", nom: "Réviser", etape: 4, icone: "📖" },
+  { id: "ecriture", nom: "Écriture", etape: 5, icone: "📝" },
+  { id: "mes-mots", nom: "Mes mots", etape: 3, icone: "📚" },
+  { id: "professeur", nom: "Professeur", etape: 7, icone: "🎓" },
+  { id: "progression", nom: "Progression", etape: 7, icone: "🌷" },
 ];
 const ACCES_PAR_DEFAUT = ["reviser", "mes-mots", "professeur", "progression"];
 const ACCES_MAX = 4;
@@ -27,7 +27,11 @@ const stock = {
 };
 
 const vue = document.getElementById("view");
-let accesOuvert = false; // le panneau « Choisir mes accès » reste ouvert après un choix
+let editionAcces = false;   // mode « Personnaliser » des accès rapides
+let messageAcces = "";      // message affiché sous les accès rapides
+
+// « 안녕 » : tiré du lexique (entrée « Salut »), jamais écrit à la main.
+const SALUT_LEXIQUE = (SALUTATIONS.find((s) => s.francais === "Salut") || SALUTATIONS[0]).hangul;
 
 // Salutation du jour : tirée au sort par jour parmi les entrées du lexique.
 function salutationDuJour(date = new Date()) {
@@ -49,7 +53,7 @@ function enTete(sur, titre, texte) {
   return `
     <header class="entete">
       <p class="eyebrow">${echapper(sur)}</p>
-      <h1>${echapper(titre)} <span class="coeur" aria-hidden="true">♡</span></h1>
+      <h1>${titre} <span class="coeur emoji" aria-hidden="true">🩷</span></h1>
       ${texte ? `<p>${echapper(texte)}</p>` : ""}
     </header>`;
 }
@@ -58,34 +62,55 @@ function pastilleEtape(n) {
   return n ? `<span class="pastille">Disponible à l'étape ${n}</span>` : "";
 }
 
+function accesChoisis() {
+  const ids = stock.lire("seoline.acces", ACCES_PAR_DEFAUT)
+    .filter((id, i, liste) => liste.indexOf(id) === i)
+    .filter((id) => RUBRIQUES.some((r) => r.id === id && r.id !== "accueil"))
+    .slice(0, ACCES_MAX);
+  return ids.length ? ids : ACCES_PAR_DEFAUT;
+}
+
 // ---------- Accueil ----------
 function pageAccueil() {
   const sal = salutationDuJour();
   const phrase = stock.lire("seoline.phrase", "");
-  const acces = stock.lire("seoline.acces", ACCES_PAR_DEFAUT).filter((id) => RUBRIQUES.some((r) => r.id === id && r.id !== "accueil"));
-  const accesAffiches = acces.length ? acces : ACCES_PAR_DEFAUT;
+  const acces = accesChoisis();
+  const rubriquesAcces = RUBRIQUES.filter((r) => r.id !== "accueil");
 
-  const liens = accesAffiches.map((id) => {
-    const r = RUBRIQUES.find((x) => x.id === id);
-    return `<a href="#${r.id}"><strong>${echapper(r.nom)}</strong><span>${r.etape ? `étape ${r.etape}` : "ouvrir"}</span></a>`;
-  }).join("");
-
-  const puces = RUBRIQUES.filter((r) => r.id !== "accueil").map((r) => {
-    const actif = accesAffiches.includes(r.id);
-    return `<button class="puce" type="button" data-acces="${r.id}" aria-pressed="${actif}">${echapper(r.nom)}</button>`;
-  }).join("");
+  // Une seule grille : soit les accès, soit le choix en mode « Personnaliser ».
+  const grille = editionAcces
+    ? rubriquesAcces.map((r) => {
+        const actif = acces.includes(r.id);
+        return `<button class="acces-tuile" type="button" data-acces="${r.id}" aria-pressed="${actif}">
+                  <span class="emoji" aria-hidden="true">${r.icone}</span>
+                  <strong>${echapper(r.nom)}</strong>
+                  <span>${actif ? "choisi" : "touchez pour choisir"}</span>
+                </button>`;
+      }).join("")
+    : acces.map((id) => {
+        const r = RUBRIQUES.find((x) => x.id === id);
+        return `<a class="acces-tuile" href="#${r.id}">
+                  <span class="emoji" aria-hidden="true">${r.icone}</span>
+                  <strong>${echapper(r.nom)}</strong>
+                  <span>${r.etape ? `étape ${r.etape}` : "ouvrir"}</span>
+                </a>`;
+      }).join("");
 
   return `
-    ${enTete(dateFrancaise(), "Accueil", "")}
+    <section class="accueil-bienvenue" aria-label="Bienvenue">
+      <p class="accueil-date">${echapper(dateFrancaise())}</p>
+      <h1 class="accueil-titre">${echapper(SALUT_LEXIQUE)} Séoline <span class="emoji" aria-hidden="true">🎀💗</span></h1>
+      <p class="accueil-invitation">Prête à apprendre un peu de coréen aujourd'hui ? <span class="emoji" aria-hidden="true">🌸</span></p>
+    </section>
 
     <section class="carte salutation lavande" aria-label="Salutation du jour">
-      <p class="eyebrow">Salutation du jour</p>
+      <p class="eyebrow">Salutation du jour <span class="emoji" aria-hidden="true">🇰🇷</span></p>
       <p class="hangul coreen">${echapper(sal.hangul)}</p>
       <p class="traduction">${echapper(sal.francais)}</p>
     </section>
 
     <section class="carte rose" aria-label="Phrase personnalisée">
-      <p class="eyebrow">Ma phrase</p>
+      <p class="eyebrow">Ma phrase <span class="emoji" aria-hidden="true">💌</span></p>
       <p id="phrase-affichee" class="phrase ${phrase ? "" : "vide"}">${phrase ? echapper(phrase) : "Écrivez ici une phrase qui vous accompagne."}</p>
       <form id="form-phrase" hidden>
         <textarea id="champ-phrase" class="champ" rows="2" maxlength="140" aria-label="Votre phrase">${echapper(phrase)}</textarea>
@@ -94,28 +119,29 @@ function pageAccueil() {
       <button class="lien-discret" type="button" id="modifier-phrase">Modifier ma phrase</button>
     </section>
 
-    <section aria-label="Accès rapides">
-      <p class="eyebrow" style="margin:6px 4px 10px">Accès rapides</p>
-      <div class="acces">${liens}</div>
-      <button class="lien-discret" type="button" id="modifier-acces" style="margin:10px 4px 0">Choisir mes accès (${ACCES_MAX} maximum)</button>
-      <div id="panneau-acces" class="puces" ${accesOuvert ? "" : "hidden"}>${puces}</div>
-      <p class="petit" id="note-acces" style="margin-top:8px" hidden>Vous avez atteint le maximum de ${ACCES_MAX} accès. Retirez-en un pour en choisir un autre.</p>
+    <section class="acces-bloc" aria-label="Accès rapides">
+      <div class="acces-entete">
+        <p class="eyebrow">Accès rapides <span class="emoji" aria-hidden="true">✨</span></p>
+        <button class="lien-discret" type="button" id="modifier-acces">${editionAcces ? "Terminer" : "Personnaliser"}</button>
+      </div>
+      <div class="acces" role="group" aria-label="Accès rapides">${grille}</div>
+      ${editionAcces ? `<p class="petit acces-note">Touchez jusqu'à ${ACCES_MAX} rubriques.${messageAcces ? ` <strong>${echapper(messageAcces)}</strong>` : ""}</p>` : ""}
     </section>
 
-    <section class="carte" style="margin-top:18px" aria-label="Révision du jour">
-      <h2>Révision du jour</h2>
+    <section class="carte aperçu" aria-label="Révision du jour">
+      <h2>Révision du jour <span class="emoji" aria-hidden="true">📖</span></h2>
       <p class="petit" style="margin-top:8px">Aucune séance pour l'instant. Votre séance personnalisée sera proposée ici.</p>
       <div class="disponible">${pastilleEtape(4)}</div>
     </section>
 
     <section class="carte lavande" aria-label="Progression">
-      <h2>Ma progression</h2>
+      <h2>Ma progression <span class="emoji" aria-hidden="true">🌷</span></h2>
       <p class="petit" style="margin-top:8px">Vos statistiques apparaîtront après vos premières séances.</p>
       <div class="disponible">${pastilleEtape(7)}</div>
     </section>
 
     <section class="carte" aria-label="Calendrier de révision">
-      <h2>Calendrier de révision</h2>
+      <h2>Calendrier de révision <span class="emoji" aria-hidden="true">🗓️</span></h2>
       <p class="petit" style="margin-top:8px">Les jours réellement travaillés et votre série apparaîtront ici.</p>
       <div class="disponible">${pastilleEtape(6)}</div>
     </section>`;
@@ -138,28 +164,30 @@ function brancherAccueil() {
     render();
   });
 
-  const btnAcces = document.getElementById("modifier-acces");
-  const panneau = document.getElementById("panneau-acces");
-  btnAcces?.addEventListener("click", () => {
-    accesOuvert = !accesOuvert;
-    panneau.hidden = !accesOuvert;
-  });
-  panneau?.addEventListener("click", (ev) => {
-    const b = ev.target.closest("[data-acces]");
-    if (!b) return;
-    let acces = stock.lire("seoline.acces", ACCES_PAR_DEFAUT);
-    const id = b.dataset.acces;
-    if (acces.includes(id)) {
-      acces = acces.filter((x) => x !== id);
-    } else if (acces.length < ACCES_MAX) {
-      acces = [...acces, id];
-    } else {
-      document.getElementById("note-acces").hidden = false; // limite atteinte, signalée à l'écran
-      return;
-    }
-    if (acces.length === 0) return;
-    stock.ecrire("seoline.acces", acces);
+  document.getElementById("modifier-acces")?.addEventListener("click", () => {
+    editionAcces = !editionAcces;
+    messageAcces = "";
     render();
+  });
+
+  document.querySelectorAll(".acces [data-acces]").forEach((b) => {
+    b.addEventListener("click", () => {
+      let acces = accesChoisis();
+      const id = b.dataset.acces;
+      if (acces.includes(id)) {
+        if (acces.length === 1) { messageAcces = "Gardez au moins un accès."; render(); return; }
+        acces = acces.filter((x) => x !== id);
+      } else if (acces.length < ACCES_MAX) {
+        acces = [...acces, id];
+      } else {
+        messageAcces = `Maximum ${ACCES_MAX} accès. Retirez-en un pour en choisir un autre.`;
+        render();
+        return;
+      }
+      messageAcces = "";
+      stock.ecrire("seoline.acces", acces);
+      render();
+    });
   });
 }
 
@@ -176,9 +204,9 @@ function pageRubrique(r) {
     "mes-mots": "Votre lexique officiel est déjà prêt : il sera chargé dans le dictionnaire à l'étape 2 puis rendu consultable à l'étape 3.",
   }[r.id] || "";
   return `
-    ${enTete("Rubrique", r.nom, description)}
+    ${enTete("Rubrique", `${r.icone} ${echapper(r.nom)}`, description)}
     <section class="carte">
-      <h2>Pas encore disponible</h2>
+      <h2>Pas encore disponible <span class="emoji" aria-hidden="true">🌙</span></h2>
       <p class="petit" style="margin-top:8px">Cette rubrique sera activée à l'étape ${r.etape}. Rien n'y est factice : aucun bouton n'y fait semblant.</p>
       ${note ? `<p class="petit" style="margin-top:10px">${echapper(note)}</p>` : ""}
       <div class="disponible">${pastilleEtape(r.etape)}</div>
@@ -194,11 +222,14 @@ function rubriqueCourante() {
 function render() {
   const r = rubriqueCourante();
   document.title = r.id === "accueil" ? "Séoline" : `${r.nom} · Séoline`;
+  if (r.id !== "accueil") { editionAcces = false; messageAcces = ""; }
   vue.innerHTML = r.id === "accueil" ? pageAccueil() : pageRubrique(r);
   if (r.id === "accueil") brancherAccueil();
   document.querySelectorAll(".tabbar a").forEach((a) => {
+    const icone = a.querySelector(".ico");
     if (a.dataset.tab === r.id) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
+    if (icone) icone.textContent = RUBRIQUES.find((x) => x.id === a.dataset.tab)?.icone || "";
   });
   vue.scrollTop = 0;
   window.scrollTo(0, 0);
