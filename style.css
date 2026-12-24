@@ -176,3 +176,48 @@ h3 { font-size: 17px; }
 @media (prefers-reduced-motion: reduce) {
   .view, .acces a { animation: none; transition: none; }
 }
+
+/* ---------- Rubriques d'apprentissage (étape finale) ---------- */
+.petit-bouton { font-size: 13px; padding: 7px 13px; margin-top: 0; }
+.mot-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.formulaire { display: grid; gap: 12px; margin-top: 12px; }
+.formulaire label { display: grid; gap: 6px; font-size: 14px; color: var(--prune-doux); }
+.confirme { display: flex !important; gap: 8px; align-items: center; }
+.liste-mots { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.liste-simple { padding-left: 18px; margin: 10px 0 0; color: var(--prune); line-height: 1.7; }
+.mot { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap;
+  padding: 12px 14px; border-radius: 16px; background: var(--blanc-casse); border: 1px solid rgba(232,180,192,.35); }
+.mot-texte { min-width: 0; }
+.mot-fr { margin: 0; font-size: 16px; color: var(--prune); }
+.mot-ko { margin: 2px 0 0; font-size: 19px; color: var(--prune); }
+.rom { font-size: 13px; color: var(--prune-doux); font-style: italic; }
+.groupe-mots { margin-top: 14px; }
+.question { font-size: 22px; color: var(--prune); margin: 14px 0 8px; font-family: Georgia, "Times New Roman", serif; }
+.question.ko { font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 26px; }
+.choix { display: grid; gap: 8px; margin-top: 10px; }
+.choix-bouton { margin-top: 0; text-align: left; background: var(--blanc-casse); border: 1px solid var(--rose-poudre-doux); }
+.retour { margin-top: 14px; padding: 12px 14px; border-radius: 16px; }
+.retour p { margin: 4px 0; }
+.retour.juste { background: var(--lavande); }
+.retour.faux { background: var(--rose-poudre-doux); }
+.morceaux { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.phrase-construite { min-height: 2.2em; font-size: 20px; color: var(--prune); border-bottom: 1px dashed var(--rose-poudre); padding-bottom: 6px; }
+.tracage { position: relative; height: 180px; margin-top: 12px; border-radius: 18px; background: var(--blanc-casse); border: 1px solid var(--rose-poudre-doux); overflow: hidden; }
+.tracage .modele { position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; color: rgba(74,59,82,.16); font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; user-select: none; pointer-events: none; }
+.tracage canvas { position: absolute; inset: 0; touch-action: none; }
+.cases { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0; }
+.case { width: 56px; height: 64px; font-size: 30px; text-align: center; border-radius: 14px; border: 1px solid var(--rose-poudre); background: #fff; color: var(--prune); font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+.calendrier-entete { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: var(--prune); }
+.grille-jours { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
+.entete-jour { font-size: 12px; color: var(--prune-doux); }
+.jour { font: inherit; font-size: 14px; border: none; border-radius: 12px; padding: 8px 0; background: transparent; color: var(--prune); cursor: pointer; }
+.jour.vide { visibility: hidden; }
+.jour.fait { background: var(--rose-poudre-doux); font-weight: 600; }
+.jour.auj { outline: 1px solid var(--lavande-profonde); }
+.jour.choisi { background: var(--lavande-profonde); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stat { background: var(--blanc-casse); border-radius: 16px; padding: 12px; border: 1px solid rgba(232,180,192,.35); }
+.stat-valeur { margin: 4px 0 0; font-size: 22px; color: var(--prune); font-family: Georgia, "Times New Roman", serif; }
+.tableau { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; color: var(--prune); }
+.tableau th, .tableau td { padding: 8px 4px; text-align: left; border-bottom: 1px solid rgba(232,180,192,.35); }
+.activite { margin-top: 14px; }

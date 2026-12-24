@@ -2,13 +2,18 @@
 // Toutes les écritures multiples passent par une seule transaction : tout réussit ou rien n'est écrit.
 
 const NOM_BASE = "seoline";
-const VERSION_BASE = 1;
+// Version 2 : ajoute les magasins de suivi. La version 1 (lexique, sauvegardes) n'est pas modifiée.
+const VERSION_BASE = 2;
 // Magasin -> champ d'identifiant. « sauvegardes » reçoit des clés automatiques.
 const MAGASINS = {
   mots: "id",          // le dictionnaire vivant
   originel: "id",      // copie de référence des 164 entrées initiales, jamais modifiée par l'interface
   meta: "cle",         // informations de chargement (seed) et réglages
-  sauvegardes: "id",   // instantanés automatiques du dictionnaire (5 au maximum)
+  sauvegardes: "id",   // instantanés automatiques (5 au maximum)
+  resultats: "id",     // chaque réponse donnée (bonne ou fausse), jamais effacée
+  sessions: "id",      // chaque séance : début, durée active, activité
+  controles: "id",     // chaque contrôle de dix mots, avec sa note
+  variantes: "id",     // réponses alternatives validées par vous, mot par mot
 };
 
 let base = null;

@@ -1,5 +1,6 @@
 // Le lexique de Séoline : chargement unique du fichier de départ, recherche, ajout, modification,
-// sauvegarde automatique, export et import avec fusion. Aucune suppression de mot n'est proposée.
+// suppression des mots ajoutés (après confirmation), variantes validées, sauvegarde automatique,
+// export et import avec fusion. Aucun mot initial ne peut être supprimé.
 import { lire, lireTous, ecrireAtomiquement } from "./db.js";
 
 const FICHIER_DEPART = "seoline_seed.json";
@@ -7,7 +8,9 @@ const EMPREINTE_DEPART = "d4db7c0d85f64135f3b2816bb01d0f415d81238a2904d88f44cf09
 const NOMBRE_DEPART = 164;
 const SAUVEGARDES_MAX = 5;
 const CHAMPS_EDITABLES = ["francais", "hangul", "romanisation", "groupe"];
-const CHAMPS_PROTEGES = ["francais", "hangul", "groupe"]; // romanisation reste libre
+const CHAMPS_PROTEGES = ["francais", "hangul", "groupe"]; // la romanisation reste libre
+// Données de suivi copiées dans chaque sauvegarde et dans chaque export.
+const MAGASINS_SUIVI = ["resultats", "sessions", "controles", "variantes"];
 
 // Groupes, dans l'ordre d'affichage. Les intitulés sont ceux du fichier de départ.
 export const GROUPES = {
@@ -22,7 +25,7 @@ const ORDRE_GROUPES = Object.keys(GROUPES);
 
 const maintenant = () => new Date().toISOString();
 
-function normaliser(texte) {
+export function normaliser(texte) {
   return String(texte ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 }
 
@@ -73,7 +76,7 @@ export async function initialiserLexique() {
   const originel = entrees.map((e) => ({ ...e }));   // copie de référence, intacte
   const info = { cle: "seed_charge", date: maintenant(), empreinte: EMPREINTE_DEPART, nombre: mots.length };
 
-  // Tout ou rien : les trois magasins sont écrits dans la même transaction.
+  // Tout ou rien : les magasins sont écrits dans la même transaction.
   await ecrireAtomiquement({ ecritures: { mots, originel, meta: [info] } });
   return { ...info, deja: false };
 }
@@ -100,6 +103,24 @@ export async function rechercherMots(texte, { groupe } = {}) {
   );
 }
 
+export async function trouverOriginel(id) {
+  return lire("originel", id);
+}
+
+// Propose un groupe existant pour un nouveau mot, d'après les mots proches. Ce n'est qu'une proposition.
+export async function suggererGroupe(francais) {
+  const mots = await lireTous("mots");
+  const termes = normaliser(francais).split(/[^a-z]+/).filter((t) => t.length >= 4);
+  const score = {};
+  for (const g of ORDRE_GROUPES) score[g] = 0;
+  for (const m of mots) {
+    const f = normaliser(m.francais);
+    if (termes.some((t) => f.includes(t))) score[m.groupe] += 1;
+  }
+  const meilleur = ORDRE_GROUPES.reduce((a, g) => (score[g] > score[a] ? g : a), ORDRE_GROUPES[0]);
+  return score[meilleur] > 0 ? meilleur : null;
+}
+
 // ---------- Ajout ----------
 export async function ajouterMot({ francais, hangul, romanisation = "", groupe }) {
   const f = String(francais ?? "").trim();
@@ -123,7 +144,6 @@ export async function ajouterMot({ francais, hangul, romanisation = "", groupe }
 
 // ---------- Modification ----------
 // Un mot initial ne change son français, son Hangul ou son groupe qu'avec confirmation explicite.
-// La romanisation reste toujours modifiable. Les mots ajoutés sont entièrement modifiables.
 export async function modifierMot(id, changements, { confirme = false } = {}) {
   const actuel = await lire("mots", id);
   if (!actuel) throw new Error("Mot introuvable.");
@@ -159,21 +179,54 @@ export async function modifierMot(id, changements, { confirme = false } = {}) {
   return suivant;
 }
 
+// ---------- Suppression (mots ajoutés uniquement, après confirmation) ----------
+export async function supprimerMot(id, { confirme = false } = {}) {
+  const actuel = await lire("mots", id);
+  if (!actuel) throw new Error("Mot introuvable.");
+  if (actuel.protege) throw new Error("Un mot initial ne peut pas être supprimé.");
+  if (!confirme) {
+    const erreur = new Error("Confirmation requise pour supprimer ce mot.");
+    erreur.code = "CONFIRMATION_REQUISE";
+    throw erreur;
+  }
+  // Les réponses déjà données restent dans l'historique : seul le mot disparaît de la liste.
+  await ecrireAtomiquement({ suppressions: { mots: [id] } });
+  await sauvegarderAutomatiquement();
+}
+
+// ---------- Variantes validées (jamais ajoutées automatiquement) ----------
+export async function lireVariantes() {
+  return lireTous("variantes");
+}
+
+export async function ajouterVariante(motId, texte) {
+  const t = String(texte ?? "").trim();
+  if (!t) throw new Error("La réponse est vide.");
+  const variante = { id: `v-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`, mot_id: motId, texte: t, validee: true, date: maintenant() };
+  await ecrireAtomiquement({ ecritures: { variantes: [variante] } });
+  await sauvegarderAutomatiquement();
+  return variante;
+}
+
 // ---------- Sauvegarde automatique (5 instantanés au maximum) ----------
 export async function sauvegarderAutomatiquement() {
-  const mots = await lireTous("mots");
+  const contenu = {};
+  contenu.mots = await lireTous("mots");
+  for (const magasin of MAGASINS_SUIVI) contenu[magasin] = await lireTous(magasin);
   const anciennes = (await lireTous("sauvegardes")).sort((a, b) => a.id - b.id);
   const aSupprimer = anciennes.slice(0, Math.max(0, anciennes.length + 1 - SAUVEGARDES_MAX)).map((s) => s.id);
   await ecrireAtomiquement({
-    ecritures: { sauvegardes: [{ date: maintenant(), nombre: mots.length, contenu: mots }] },
-    suppressions: { sauvegardes: aSupprimer },   // seules les plus anciennes sauvegardes automatiques sont retirées
+    ecritures: { sauvegardes: [{ date: maintenant(), nombre: contenu.mots.length, contenu }] },
+    suppressions: { sauvegardes: aSupprimer },   // seules les plus anciennes copies automatiques sont retirées
   });
 }
 
 // ---------- Export et import ----------
 export async function exporterDonnees() {
   const [mots, originel, meta] = await Promise.all([lireTous("mots"), lireTous("originel"), lireTous("meta")]);
-  return { application: "Séoline", format: 1, date: maintenant(), nombre: mots.length, mots, originel, meta };
+  const suivi = {};
+  for (const magasin of MAGASINS_SUIVI) suivi[magasin] = await lireTous(magasin);
+  return { application: "Séoline", format: 2, date: maintenant(), nombre: mots.length, mots, originel, meta, ...suivi };
 }
 
 function memeContenu(a, b) {
@@ -182,12 +235,11 @@ function memeContenu(a, b) {
 
 // Compare le fichier importé à l'existant, sans rien écrire.
 export async function preparerFusion(objet) {
-  if (!objet || objet.application !== "Séoline" || objet.format !== 1 || !Array.isArray(objet.mots)) {
-    throw new Error("Ce fichier n'est pas une sauvegarde de Séoline.");
-  }
+  const formatOk = objet && objet.application === "Séoline" && (objet.format === 1 || objet.format === 2) && Array.isArray(objet.mots);
+  if (!formatOk) throw new Error("Ce fichier n'est pas une sauvegarde de Séoline.");
   if (!objet.mots.every(verifierMot)) throw new Error("Le fichier contient une entrée incomplète. Rien n'a été importé.");
   const actuels = new Map((await lireTous("mots")).map((m) => [m.id, m]));
-  const rapport = { ajouts: [], identiques: 0, conflits: [], absentsDuFichier: 0 };
+  const rapport = { ajouts: [], identiques: 0, conflits: [], absentsDuFichier: 0, suivi: {} };
   const idsFichier = new Set();
   for (const m of objet.mots) {
     idsFichier.add(m.id);
@@ -197,20 +249,29 @@ export async function preparerFusion(objet) {
     else rapport.conflits.push({ id: m.id, actuel: a, importe: m });
   }
   rapport.absentsDuFichier = [...actuels.keys()].filter((id) => !idsFichier.has(id)).length;
+  // Le suivi est immuable (chaque réponse a son identifiant) : on ajoute ce qui manque, on ne remplace rien.
+  for (const magasin of MAGASINS_SUIVI) {
+    const locaux = new Set((await lireTous(magasin)).map((x) => x.id));
+    rapport.suivi[magasin] = (Array.isArray(objet[magasin]) ? objet[magasin] : []).filter((x) => x && x.id && !locaux.has(x.id));
+  }
   return rapport;
 }
 
 // Applique la fusion. Rien n'est supprimé. Un conflit est remplacé seulement si vous le décidez.
 export async function appliquerFusion(rapport, decisions = {}) {
   await sauvegarderAutomatiquement();
-  const aEcrire = [...rapport.ajouts];
+  const aEcrire = { mots: [...rapport.ajouts] };
   let remplaces = 0;
   for (const c of rapport.conflits) {
-    if (decisions[c.id] === "importe") { aEcrire.push(c.importe); remplaces++; }
+    if (decisions[c.id] === "importe") { aEcrire.mots.push(c.importe); remplaces++; }
   }
-  if (aEcrire.length) await ecrireAtomiquement({ ecritures: { mots: aEcrire } });
+  for (const magasin of MAGASINS_SUIVI) {
+    if (rapport.suivi?.[magasin]?.length) aEcrire[magasin] = rapport.suivi[magasin];
+  }
+  await ecrireAtomiquement({ ecritures: aEcrire });
   await sauvegarderAutomatiquement();
-  return { ajoutes: rapport.ajouts.length, remplaces, gardes: rapport.conflits.length - remplaces };
+  return { ajoutes: rapport.ajouts.length, remplaces, gardes: rapport.conflits.length - remplaces,
+    suivi: MAGASINS_SUIVI.reduce((s, m) => s + (rapport.suivi?.[m]?.length ?? 0), 0) };
 }
 
 // ---------- Contrôle ----------

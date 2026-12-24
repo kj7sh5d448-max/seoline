@@ -2,14 +2,19 @@
 import { SALUTATIONS } from "./lexicon.js";
 import { initialiserLexique, exporterDonnees, preparerFusion, appliquerFusion, verifierIntegrite, GROUPES } from "./lexique.js";
 import { lire } from "./db.js";
+import * as mesMots from "./mesmots.js";
+import * as reviser from "./revision.js";
+import * as ecriture from "./ecriture.js";
+import * as professeur from "./professeur.js";
+import * as progression from "./progression.js";
 
 const RUBRIQUES = [
   { id: "accueil", nom: "Accueil", etape: null, icone: "🌸" },
-  { id: "reviser", nom: "Réviser", etape: 4, icone: "📖" },
-  { id: "ecriture", nom: "Écriture", etape: 5, icone: "📝" },
-  { id: "mes-mots", nom: "Mes mots", etape: 3, icone: "📚" },
-  { id: "professeur", nom: "Professeur", etape: 7, icone: "🎓" },
-  { id: "progression", nom: "Progression", etape: 7, icone: "🌷" },
+  { id: "reviser", nom: "Réviser", etape: null, icone: "📖" },
+  { id: "ecriture", nom: "Écriture", etape: null, icone: "📝" },
+  { id: "mes-mots", nom: "Mes mots", etape: null, icone: "📚" },
+  { id: "professeur", nom: "Professeur", etape: null, icone: "🎓" },
+  { id: "progression", nom: "Progression", etape: null, icone: "🌷" },
 ];
 const ACCES_PAR_DEFAUT = ["reviser", "mes-mots", "professeur", "progression"];
 const ACCES_MAX = 4;
@@ -132,20 +137,17 @@ function pageAccueil() {
 
     <section class="carte aperçu" aria-label="Révision du jour">
       <h2>Révision du jour <span class="emoji" aria-hidden="true">📖</span></h2>
-      <p class="petit" style="margin-top:8px">Aucune séance pour l'instant. Votre séance personnalisée sera proposée ici.</p>
-      <div class="disponible">${pastilleEtape(4)}</div>
+      <p class="petit" style="margin-top:8px">Ouvrez Réviser pour une séance mélangée, préparée à partir de vos résultats.</p>
     </section>
 
     <section class="carte lavande" aria-label="Progression">
       <h2>Ma progression <span class="emoji" aria-hidden="true">🌷</span></h2>
-      <p class="petit" style="margin-top:8px">Vos statistiques apparaîtront après vos premières séances.</p>
-      <div class="disponible">${pastilleEtape(7)}</div>
+      <p class="petit" style="margin-top:8px">Vos totaux, votre temps réel et votre historique sont dans Progression.</p>
     </section>
 
     <section class="carte" aria-label="Calendrier de révision">
       <h2>Calendrier de révision <span class="emoji" aria-hidden="true">🗓️</span></h2>
-      <p class="petit" style="margin-top:8px">Les jours réellement travaillés et votre série apparaîtront ici.</p>
-      <div class="disponible">${pastilleEtape(6)}</div>
+      <p class="petit" style="margin-top:8px">Seuls les jours avec au moins une réponse enregistrée sont marqués.</p>
     </section>`;
 }
 
@@ -357,13 +359,41 @@ function rubriqueCourante() {
   return RUBRIQUES.find((r) => r.id === id) || RUBRIQUES[0];
 }
 
-function render() {
+// Les rubriques attendent la fin du chargement du lexique : pas de liste vide au premier lancement.
+let lexiqueCharge = Promise.resolve();
+
+const PAGES = {
+  "mes-mots": mesMots,
+  reviser,
+  ecriture,
+  professeur,
+  progression,
+};
+
+async function render() {
   const r = rubriqueCourante();
+  // Quitter Réviser ou Écriture arrête la séance en cours ; les réponses déjà données restent enregistrées.
+  if (r.id !== "reviser") reviser.arreter();
+  if (r.id !== "ecriture") ecriture.arreter();
   document.title = r.id === "accueil" ? "Séoline" : `${r.nom} · Séoline`;
   if (r.id !== "accueil") { editionAcces = false; messageAcces = ""; }
-  vue.innerHTML = r.id === "accueil" ? pageAccueil() : r.id === SAUVEGARDE.id ? pageSauvegarde() : pageRubrique(r);
-  if (r.id === "accueil") brancherAccueil();
-  else if (r.id === SAUVEGARDE.id) brancherSauvegarde();
+  vue.onclick = null; vue.onsubmit = null; vue.oninput = null; vue.onchange = null;
+  if (r.id === "accueil") {
+    vue.innerHTML = pageAccueil();
+    brancherAccueil();
+  } else if (r.id === SAUVEGARDE.id) {
+    vue.innerHTML = pageSauvegarde();
+    brancherSauvegarde();
+  } else if (PAGES[r.id]) {
+    try {
+      await lexiqueCharge;
+      await PAGES[r.id].afficher(vue);
+    } catch (e) {
+      vue.innerHTML = `<section class="carte"><h2>Cette rubrique n'a pas pu s'ouvrir</h2><p class="petit">${echapper(e.message)}</p><p class="petit">Vos données restent intactes. Essayez de revenir à l'accueil.</p></section>`;
+    }
+  } else {
+    vue.innerHTML = pageRubrique(r);
+  }
   document.querySelectorAll(".tabbar a").forEach((a) => {
     const icone = a.querySelector(".ico");
     if (a.dataset.tab === r.id) a.setAttribute("aria-current", "page");
@@ -382,9 +412,9 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-render();
-
 // Chargement unique du lexique au premier lancement. Sans effet si déjà chargé.
-initialiserLexique()
+lexiqueCharge = initialiserLexique()
   .then(() => { erreurLexique = ""; if (rubriqueCourante().id === SAUVEGARDE.id) afficherEtatLexique(); })
   .catch((e) => { erreurLexique = `Lexique non chargé : ${e.message}`; if (rubriqueCourante().id === SAUVEGARDE.id) afficherEtatLexique(); });
+
+render();
