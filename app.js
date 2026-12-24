@@ -1,5 +1,7 @@
 // Séoline : étape 1 (socle). Aucune donnée d'apprentissage n'est encore créée ni modifiée.
 import { SALUTATIONS } from "./lexicon.js";
+import { initialiserLexique, exporterDonnees, preparerFusion, appliquerFusion, verifierIntegrite, GROUPES } from "./lexique.js";
+import { lire } from "./db.js";
 
 const RUBRIQUES = [
   { id: "accueil", nom: "Accueil", etape: null, icone: "🌸" },
@@ -201,8 +203,11 @@ function pageRubrique(r) {
     progression: "Vos statistiques, votre temps réel de révision et votre historique.",
   }[r.id];
   const note = {
-    "mes-mots": "Votre lexique officiel est déjà prêt : il sera chargé dans le dictionnaire à l'étape 2 puis rendu consultable à l'étape 3.",
+    "mes-mots": "Votre lexique officiel est déjà prêt : il est enregistré sur cet appareil et sera consultable à l'étape 3.",
   }[r.id] || "";
+  const lienSauvegarde = r.id === "progression"
+    ? `<p style="margin-top:14px"><a class="bouton" href="#sauvegarde">Sauvegarde et données 💾</a></p>`
+    : "";
   return `
     ${enTete("Rubrique", `${r.icone} ${echapper(r.nom)}`, description)}
     <section class="carte">
@@ -210,12 +215,145 @@ function pageRubrique(r) {
       <p class="petit" style="margin-top:8px">Cette rubrique sera activée à l'étape ${r.etape}. Rien n'y est factice : aucun bouton n'y fait semblant.</p>
       ${note ? `<p class="petit" style="margin-top:10px">${echapper(note)}</p>` : ""}
       <div class="disponible">${pastilleEtape(r.etape)}</div>
-    </section>`;
+    </section>
+    ${lienSauvegarde}`;
+}
+
+// ---------- Sauvegarde et données (accessible depuis Progression) ----------
+const SAUVEGARDE = { id: "sauvegarde", nom: "Sauvegarde", etape: 2, icone: "💾" };
+let rapportFusion = null;
+let decisionsFusion = {};
+let messageSauvegarde = "";
+let erreurLexique = "";
+
+function pageSauvegarde() {
+  return `
+    ${enTete("Données", `${SAUVEGARDE.icone} Sauvegarde`, "Vos données restent sur cet appareil. Exportez-les de temps en temps pour les garder en sécurité.")}
+    <section class="carte lavande" aria-label="État du lexique">
+      <h2>Mon lexique</h2>
+      <p class="petit" id="etat-lexique" style="margin-top:8px" role="status">Vérification en cours…</p>
+    </section>
+    <section class="carte" aria-label="Exporter">
+      <h2>Exporter mes données</h2>
+      <p class="petit" style="margin-top:8px">Crée un fichier de sauvegarde à enregistrer dans Fichiers.</p>
+      <button class="bouton" type="button" id="btn-exporter">Exporter ma sauvegarde</button>
+    </section>
+    <section class="carte" aria-label="Importer">
+      <h2>Importer une sauvegarde</h2>
+      <p class="petit" style="margin-top:8px">Choisissez un fichier de sauvegarde Séoline. Rien n'est supprimé : les nouveautés sont ajoutées, et les différences vous sont présentées avant toute modification.</p>
+      <input type="file" id="fichier-import" accept=".json,application/json" class="champ">
+      <div id="resultat-import"></div>
+    </section>
+    <p class="petit" id="message-sauvegarde" role="status" style="margin:6px 4px 0">${echapper(messageSauvegarde)}</p>`;
+}
+
+async function afficherEtatLexique() {
+  const el = document.getElementById("etat-lexique");
+  if (!el) return;
+  if (erreurLexique) { el.textContent = erreurLexique; return; }
+  try {
+    const v = await verifierIntegrite();
+    const seed = await lire("meta", "seed_charge");
+    const date = seed ? new Date(seed.date).toLocaleDateString("fr-FR") : "—";
+    const etat = v.problemes.length
+      ? `Points à vérifier : ${v.problemes.join(" ; ")}`
+      : "Intègre : les entrées initiales sont conformes à la version validée.";
+    el.textContent = `${v.nombre} entrées enregistrées (${v.initiaux} initiales, chargées le ${date}). ${etat}`;
+  } catch (e) {
+    el.textContent = `Lexique indisponible : ${e.message}`;
+  }
+}
+
+function brancherSauvegarde() {
+  afficherEtatLexique();
+
+  document.getElementById("btn-exporter")?.addEventListener("click", async () => {
+    const msg = (t) => { messageSauvegarde = t; document.getElementById("message-sauvegarde").textContent = t; };
+    try {
+      const donnees = await exporterDonnees();
+      const json = JSON.stringify(donnees, null, 2);
+      const jour = new Date().toISOString().slice(0, 10);
+      const fichier = new File([json], `seoline-sauvegarde-${jour}.json`, { type: "application/json" });
+      if (navigator.canShare && navigator.canShare({ files: [fichier] })) {
+        try {
+          await navigator.share({ files: [fichier], title: "Sauvegarde Séoline" });
+          msg("Sauvegarde prête. Enregistrez-la dans Fichiers.");
+        } catch (err) {
+          if (err.name !== "AbortError") msg("Le partage n'a pas abouti. Réessayez.");
+          else msg("Export annulé.");
+        }
+      } else {
+        const url = URL.createObjectURL(fichier);
+        const lien = document.createElement("a");
+        lien.href = url;
+        lien.download = fichier.name;
+        lien.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        msg("Sauvegarde créée. Si rien ne s'est téléchargé, ouvrez l'application Fichiers et vérifiez l'emplacement de téléchargement.");
+      }
+    } catch (e) {
+      msg(`Export impossible : ${e.message}`);
+    }
+  });
+
+  document.getElementById("fichier-import")?.addEventListener("change", async (ev) => {
+    const fichier = ev.target.files?.[0];
+    if (!fichier) return;
+    try {
+      const objet = JSON.parse(await fichier.text());
+      rapportFusion = await preparerFusion(objet);
+      decisionsFusion = {};
+      afficherRapportFusion();
+    } catch (e) {
+      rapportFusion = null;
+      document.getElementById("resultat-import").innerHTML = `<p class="petit" style="margin-top:10px">${echapper(e.message)}</p>`;
+    }
+  });
+}
+
+function afficherRapportFusion() {
+  const zone = document.getElementById("resultat-import");
+  if (!zone || !rapportFusion) return;
+  const r = rapportFusion;
+  const conflits = r.conflits.map((c) => `
+    <div class="conflit">
+      <p class="petit"><strong class="coreen">${echapper(c.actuel.hangul)}</strong> · ${echapper(c.actuel.francais)} <span class="petit">(ici)</span></p>
+      <p class="petit"><strong class="coreen">${echapper(c.importe.hangul)}</strong> · ${echapper(c.importe.francais)} <span class="petit">(fichier)</span></p>
+      <div class="puces">
+        <label class="puce"><input type="radio" name="c-${echapper(c.id)}" value="actuel" ${decisionsFusion[c.id] === "importe" ? "" : "checked"}> Garder le mien</label>
+        <label class="puce"><input type="radio" name="c-${echapper(c.id)}" value="importe" ${decisionsFusion[c.id] === "importe" ? "checked" : ""}> Prendre le fichier</label>
+      </div>
+    </div>`).join("");
+  zone.innerHTML = `
+    <div class="bilan-import" style="margin-top:12px">
+      <p class="petit"><strong>${r.ajouts.length}</strong> nouveau(x) mot(s) à ajouter · <strong>${r.identiques}</strong> identique(s) · <strong>${r.conflits.length}</strong> différence(s) · <strong>${r.absentsDuFichier}</strong> mot(s) absent(s) du fichier, conservé(s) sur cet appareil.</p>
+      ${conflits}
+      <button class="bouton" type="button" id="btn-appliquer">Appliquer la fusion</button>
+    </div>`;
+  zone.querySelectorAll('input[type="radio"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      const id = input.name.replace(/^c-/, "");
+      decisionsFusion[id] = input.value === "importe" ? "importe" : "actuel";
+    });
+  });
+  document.getElementById("btn-appliquer")?.addEventListener("click", async () => {
+    const msg = document.getElementById("message-sauvegarde");
+    try {
+      const bilan = await appliquerFusion(rapportFusion, decisionsFusion);
+      rapportFusion = null;
+      zone.innerHTML = "";
+      msg.textContent = `Fusion appliquée : ${bilan.ajoutes} ajouté(s), ${bilan.remplaces} remplacé(s), ${bilan.gardes} conservé(s). Aucune donnée n'a été supprimée.`;
+      afficherEtatLexique();
+    } catch (e) {
+      msg.textContent = `Fusion non appliquée : ${e.message}`;
+    }
+  });
 }
 
 // ---------- Routage ----------
 function rubriqueCourante() {
   const id = window.location.hash.replace("#", "") || "accueil";
+  if (id === SAUVEGARDE.id) return SAUVEGARDE;
   return RUBRIQUES.find((r) => r.id === id) || RUBRIQUES[0];
 }
 
@@ -223,8 +361,9 @@ function render() {
   const r = rubriqueCourante();
   document.title = r.id === "accueil" ? "Séoline" : `${r.nom} · Séoline`;
   if (r.id !== "accueil") { editionAcces = false; messageAcces = ""; }
-  vue.innerHTML = r.id === "accueil" ? pageAccueil() : pageRubrique(r);
+  vue.innerHTML = r.id === "accueil" ? pageAccueil() : r.id === SAUVEGARDE.id ? pageSauvegarde() : pageRubrique(r);
   if (r.id === "accueil") brancherAccueil();
+  else if (r.id === SAUVEGARDE.id) brancherSauvegarde();
   document.querySelectorAll(".tabbar a").forEach((a) => {
     const icone = a.querySelector(".ico");
     if (a.dataset.tab === r.id) a.setAttribute("aria-current", "page");
@@ -244,3 +383,8 @@ if ("serviceWorker" in navigator) {
 }
 
 render();
+
+// Chargement unique du lexique au premier lancement. Sans effet si déjà chargé.
+initialiserLexique()
+  .then(() => { erreurLexique = ""; if (rubriqueCourante().id === SAUVEGARDE.id) afficherEtatLexique(); })
+  .catch((e) => { erreurLexique = `Lexique non chargé : ${e.message}`; if (rubriqueCourante().id === SAUVEGARDE.id) afficherEtatLexique(); });

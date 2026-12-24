@@ -1,0 +1,1351 @@
+{
+  "schema": 1,
+  "source": "lexique_seoline_semaines_1_a_5.csv",
+  "nombre_entrees": 164,
+  "sections": [
+    {
+      "id": "semaine-1",
+      "intitule": "Semaine 1 — Salutations, politesse et questions",
+      "nombre": 30
+    },
+    {
+      "id": "semaine-2",
+      "intitule": "Semaine 2 — Réactions, temps et nourriture",
+      "nombre": 30
+    },
+    {
+      "id": "semaine-3",
+      "intitule": "Semaine 3 — Personnes, famille et métiers",
+      "nombre": 40
+    },
+    {
+      "id": "semaine-4",
+      "intitule": "Semaine 4 — Verbes et phrases utiles",
+      "nombre": 22
+    },
+    {
+      "id": "semaine-5",
+      "intitule": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "nombre": 37
+    },
+    {
+      "id": "expressions-kdrama",
+      "intitule": "Nouveaux mots et expressions — section distincte",
+      "nombre": 5
+    }
+  ],
+  "entries": [
+    {
+      "id": "semaine-1-001",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Bonjour",
+      "hangul": "안녕하세요",
+      "ligne_source": 2
+    },
+    {
+      "id": "semaine-1-002",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Salut",
+      "hangul": "안녕",
+      "ligne_source": 3
+    },
+    {
+      "id": "semaine-1-003",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Au revoir (à celui qui part)",
+      "hangul": "안녕히 가세요",
+      "ligne_source": 4
+    },
+    {
+      "id": "semaine-1-004",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Au revoir (à celui qui reste)",
+      "hangul": "안녕히 계세요",
+      "ligne_source": 5
+    },
+    {
+      "id": "semaine-1-005",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Au revoir (familier)",
+      "hangul": "잘 가",
+      "ligne_source": 6
+    },
+    {
+      "id": "semaine-1-006",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Merci (formel)",
+      "hangul": "감사합니다",
+      "ligne_source": 7
+    },
+    {
+      "id": "semaine-1-007",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Merci (familier)",
+      "hangul": "고마워",
+      "ligne_source": 8
+    },
+    {
+      "id": "semaine-1-008",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Désolé (familier)",
+      "hangul": "미안해",
+      "ligne_source": 9
+    },
+    {
+      "id": "semaine-1-009",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Désolé (poli)",
+      "hangul": "죄송합니다",
+      "ligne_source": 10
+    },
+    {
+      "id": "semaine-1-010",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "S'il te plaît (supplier)",
+      "hangul": "제발",
+      "ligne_source": 11
+    },
+    {
+      "id": "semaine-1-011",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Je t'en prie",
+      "hangul": "천만에요",
+      "ligne_source": 12
+    },
+    {
+      "id": "semaine-1-012",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Donnez-moi, s'il vous plaît",
+      "hangul": "주세요",
+      "ligne_source": 13
+    },
+    {
+      "id": "semaine-1-013",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Attendez un instant",
+      "hangul": "잠깐만요",
+      "ligne_source": 14
+    },
+    {
+      "id": "semaine-1-014",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Un instant, s'il vous plaît",
+      "hangul": "잠시만요",
+      "ligne_source": 15
+    },
+    {
+      "id": "semaine-1-015",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Bonne nuit (familier)",
+      "hangul": "잘 자",
+      "ligne_source": 16
+    },
+    {
+      "id": "semaine-1-016",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Bonne nuit (poli)",
+      "hangul": "안녕히 주무세요",
+      "ligne_source": 17
+    },
+    {
+      "id": "semaine-1-017",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Tu as bien dormi ?",
+      "hangul": "잘 잤어?",
+      "ligne_source": 18
+    },
+    {
+      "id": "semaine-1-018",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Quoi ?",
+      "hangul": "뭐",
+      "ligne_source": 19
+    },
+    {
+      "id": "semaine-1-019",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Pourquoi ?",
+      "hangul": "왜",
+      "ligne_source": 20
+    },
+    {
+      "id": "semaine-1-020",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Où ?",
+      "hangul": "어디",
+      "ligne_source": 21
+    },
+    {
+      "id": "semaine-1-021",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Quand ?",
+      "hangul": "언제",
+      "ligne_source": 22
+    },
+    {
+      "id": "semaine-1-022",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Qui ?",
+      "hangul": "누구",
+      "ligne_source": 23
+    },
+    {
+      "id": "semaine-1-023",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Comment ?",
+      "hangul": "어떻게",
+      "ligne_source": 24
+    },
+    {
+      "id": "semaine-1-024",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Lequel ?",
+      "hangul": "어느 거",
+      "ligne_source": 25
+    },
+    {
+      "id": "semaine-1-025",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "C'est qui ? (familier)",
+      "hangul": "누구야?",
+      "ligne_source": 26
+    },
+    {
+      "id": "semaine-1-026",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Qui est-ce ? (poli)",
+      "hangul": "누구예요?",
+      "ligne_source": 27
+    },
+    {
+      "id": "semaine-1-027",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Qui êtes-vous ?",
+      "hangul": "누구세요?",
+      "ligne_source": 28
+    },
+    {
+      "id": "semaine-1-028",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Je suis Théo",
+      "hangul": "저는 테오예요",
+      "ligne_source": 29
+    },
+    {
+      "id": "semaine-1-029",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Ravi de te rencontrer",
+      "hangul": "만나서 반가워",
+      "ligne_source": 30
+    },
+    {
+      "id": "semaine-1-030",
+      "groupe": "semaine-1",
+      "intitule_source": "Semaine 1 — Salutations, politesse et questions",
+      "francais": "Ravi de vous rencontrer",
+      "hangul": "만나서 반갑습니다",
+      "ligne_source": 31
+    },
+    {
+      "id": "semaine-2-001",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Vraiment",
+      "hangul": "진짜",
+      "ligne_source": 32
+    },
+    {
+      "id": "semaine-2-002",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Vraiment",
+      "hangul": "정말",
+      "ligne_source": 33
+    },
+    {
+      "id": "semaine-2-003",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Tu m'as fait peur",
+      "hangul": "깜짝이야",
+      "ligne_source": 34
+    },
+    {
+      "id": "semaine-2-004",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Je ne sais pas (familier)",
+      "hangul": "몰라",
+      "ligne_source": 35
+    },
+    {
+      "id": "semaine-2-005",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Je ne sais pas (poli)",
+      "hangul": "몰라요",
+      "ligne_source": 36
+    },
+    {
+      "id": "semaine-2-006",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Je sais",
+      "hangul": "알아",
+      "ligne_source": 37
+    },
+    {
+      "id": "semaine-2-007",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "D'accord",
+      "hangul": "알았어",
+      "ligne_source": 38
+    },
+    {
+      "id": "semaine-2-008",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "J'ai compris",
+      "hangul": "알겠어요",
+      "ligne_source": 39
+    },
+    {
+      "id": "semaine-2-009",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Ça va (poli)",
+      "hangul": "괜찮아요",
+      "ligne_source": 40
+    },
+    {
+      "id": "semaine-2-010",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Tu vas bien ?",
+      "hangul": "잘 지내?",
+      "ligne_source": 41
+    },
+    {
+      "id": "semaine-2-011",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Vous allez bien ?",
+      "hangul": "잘 지내세요?",
+      "ligne_source": 42
+    },
+    {
+      "id": "semaine-2-012",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Tu as mal quelque part ?",
+      "hangul": "어디 아파?",
+      "ligne_source": 43
+    },
+    {
+      "id": "semaine-2-013",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Aujourd'hui",
+      "hangul": "오늘",
+      "ligne_source": 44
+    },
+    {
+      "id": "semaine-2-014",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Demain",
+      "hangul": "내일",
+      "ligne_source": 45
+    },
+    {
+      "id": "semaine-2-015",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Hier",
+      "hangul": "어제",
+      "ligne_source": 46
+    },
+    {
+      "id": "semaine-2-016",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Maintenant",
+      "hangul": "지금",
+      "ligne_source": 47
+    },
+    {
+      "id": "semaine-2-017",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Plus tard",
+      "hangul": "나중에",
+      "ligne_source": 48
+    },
+    {
+      "id": "semaine-2-018",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Soudainement",
+      "hangul": "갑자기",
+      "ligne_source": 49
+    },
+    {
+      "id": "semaine-2-019",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Matin",
+      "hangul": "아침",
+      "ligne_source": 50
+    },
+    {
+      "id": "semaine-2-020",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Soir",
+      "hangul": "저녁",
+      "ligne_source": 51
+    },
+    {
+      "id": "semaine-2-021",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Nuit",
+      "hangul": "밤",
+      "ligne_source": 52
+    },
+    {
+      "id": "semaine-2-022",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Eau",
+      "hangul": "물",
+      "ligne_source": 53
+    },
+    {
+      "id": "semaine-2-023",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Lait",
+      "hangul": "우유",
+      "ligne_source": 54
+    },
+    {
+      "id": "semaine-2-024",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Café (boisson)",
+      "hangul": "커피",
+      "ligne_source": 55
+    },
+    {
+      "id": "semaine-2-025",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Café (lieu)",
+      "hangul": "카페",
+      "ligne_source": 56
+    },
+    {
+      "id": "semaine-2-026",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Riz cuit / repas",
+      "hangul": "밥",
+      "ligne_source": 57
+    },
+    {
+      "id": "semaine-2-027",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Repas (poli)",
+      "hangul": "식사",
+      "ligne_source": 58
+    },
+    {
+      "id": "semaine-2-028",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Nourriture",
+      "hangul": "음식",
+      "ligne_source": 59
+    },
+    {
+      "id": "semaine-2-029",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Pomme",
+      "hangul": "사과",
+      "ligne_source": 60
+    },
+    {
+      "id": "semaine-2-030",
+      "groupe": "semaine-2",
+      "intitule_source": "Semaine 2 — Réactions, temps et nourriture",
+      "francais": "Pain",
+      "hangul": "빵",
+      "ligne_source": 61
+    },
+    {
+      "id": "semaine-3-001",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Personne",
+      "hangul": "사람",
+      "ligne_source": 62
+    },
+    {
+      "id": "semaine-3-002",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Ami",
+      "hangul": "친구",
+      "ligne_source": 63
+    },
+    {
+      "id": "semaine-3-003",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Famille",
+      "hangul": "가족",
+      "ligne_source": 64
+    },
+    {
+      "id": "semaine-3-004",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Homme",
+      "hangul": "남자",
+      "ligne_source": 65
+    },
+    {
+      "id": "semaine-3-005",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Femme",
+      "hangul": "여자",
+      "ligne_source": 66
+    },
+    {
+      "id": "semaine-3-006",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Petite amie",
+      "hangul": "여자친구",
+      "ligne_source": 67
+    },
+    {
+      "id": "semaine-3-007",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Partenaire amoureux",
+      "hangul": "애인",
+      "ligne_source": 68
+    },
+    {
+      "id": "semaine-3-008",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Couple",
+      "hangul": "커플",
+      "ligne_source": 69
+    },
+    {
+      "id": "semaine-3-009",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Amoureux (les deux)",
+      "hangul": "연인",
+      "ligne_source": 70
+    },
+    {
+      "id": "semaine-3-010",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Parents",
+      "hangul": "부모님",
+      "ligne_source": 71
+    },
+    {
+      "id": "semaine-3-011",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Maman",
+      "hangul": "엄마",
+      "ligne_source": 72
+    },
+    {
+      "id": "semaine-3-012",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Papa",
+      "hangul": "아빠",
+      "ligne_source": 73
+    },
+    {
+      "id": "semaine-3-013",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Grand-mère",
+      "hangul": "할머니",
+      "ligne_source": 74
+    },
+    {
+      "id": "semaine-3-014",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Frères et sœurs",
+      "hangul": "형제자매",
+      "ligne_source": 75
+    },
+    {
+      "id": "semaine-3-015",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Petit frère",
+      "hangul": "남동생",
+      "ligne_source": 76
+    },
+    {
+      "id": "semaine-3-016",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Petite sœur",
+      "hangul": "여동생",
+      "ligne_source": 77
+    },
+    {
+      "id": "semaine-3-017",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Fils",
+      "hangul": "아들",
+      "ligne_source": 78
+    },
+    {
+      "id": "semaine-3-018",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Fille (enfant)",
+      "hangul": "딸",
+      "ligne_source": 79
+    },
+    {
+      "id": "semaine-3-019",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Grand frère (dit par une fille)",
+      "hangul": "오빠",
+      "ligne_source": 80
+    },
+    {
+      "id": "semaine-3-020",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Grande sœur (dite par une fille)",
+      "hangul": "언니",
+      "ligne_source": 81
+    },
+    {
+      "id": "semaine-3-021",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Grand frère (dit par un garçon)",
+      "hangul": "형",
+      "ligne_source": 82
+    },
+    {
+      "id": "semaine-3-022",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Grande sœur (dite par un garçon)",
+      "hangul": "누나",
+      "ligne_source": 83
+    },
+    {
+      "id": "semaine-3-023",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Oncle",
+      "hangul": "삼촌",
+      "ligne_source": 84
+    },
+    {
+      "id": "semaine-3-024",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Tante maternelle",
+      "hangul": "이모",
+      "ligne_source": 85
+    },
+    {
+      "id": "semaine-3-025",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Tante paternelle",
+      "hangul": "고모",
+      "ligne_source": 86
+    },
+    {
+      "id": "semaine-3-026",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Employé de bureau",
+      "hangul": "회사원",
+      "ligne_source": 87
+    },
+    {
+      "id": "semaine-3-027",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Chanteur / chanteuse",
+      "hangul": "가수",
+      "ligne_source": 88
+    },
+    {
+      "id": "semaine-3-028",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Médecin",
+      "hangul": "의사",
+      "ligne_source": 89
+    },
+    {
+      "id": "semaine-3-029",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Infirmière",
+      "hangul": "간호사",
+      "ligne_source": 90
+    },
+    {
+      "id": "semaine-3-030",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Policier",
+      "hangul": "경찰",
+      "ligne_source": 91
+    },
+    {
+      "id": "semaine-3-031",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Soldat",
+      "hangul": "군인",
+      "ligne_source": 92
+    },
+    {
+      "id": "semaine-3-032",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Professeur d'université",
+      "hangul": "교수",
+      "ligne_source": 93
+    },
+    {
+      "id": "semaine-3-033",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Étudiant",
+      "hangul": "학생",
+      "ligne_source": 94
+    },
+    {
+      "id": "semaine-3-034",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Patron",
+      "hangul": "사장님",
+      "ligne_source": 95
+    },
+    {
+      "id": "semaine-3-035",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Directeur / PDG",
+      "hangul": "대표님",
+      "ligne_source": 96
+    },
+    {
+      "id": "semaine-3-036",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Femme casanière",
+      "hangul": "집순이",
+      "ligne_source": 97
+    },
+    {
+      "id": "semaine-3-037",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Homme casanier",
+      "hangul": "집돌이",
+      "ligne_source": 98
+    },
+    {
+      "id": "semaine-3-038",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Personne sociable et intégrée",
+      "hangul": "인싸",
+      "ligne_source": 99
+    },
+    {
+      "id": "semaine-3-039",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Information superflue (TMI)",
+      "hangul": "티엠아이",
+      "ligne_source": 100
+    },
+    {
+      "id": "semaine-3-040",
+      "groupe": "semaine-3",
+      "intitule_source": "Semaine 3 — Personnes, famille et métiers",
+      "francais": "Ordure / déchets",
+      "hangul": "쓰레기",
+      "ligne_source": 101
+    },
+    {
+      "id": "semaine-4-001",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Manger",
+      "hangul": "먹다",
+      "ligne_source": 102
+    },
+    {
+      "id": "semaine-4-002",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Dormir",
+      "hangul": "자다",
+      "ligne_source": 103
+    },
+    {
+      "id": "semaine-4-003",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Marcher",
+      "hangul": "걷다",
+      "ligne_source": 104
+    },
+    {
+      "id": "semaine-4-004",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Se laver",
+      "hangul": "씻다",
+      "ligne_source": 105
+    },
+    {
+      "id": "semaine-4-005",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Se lever",
+      "hangul": "일어나다",
+      "ligne_source": 106
+    },
+    {
+      "id": "semaine-4-006",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Se réveiller",
+      "hangul": "깨다",
+      "ligne_source": 107
+    },
+    {
+      "id": "semaine-4-007",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Aller",
+      "hangul": "가다",
+      "ligne_source": 108
+    },
+    {
+      "id": "semaine-4-008",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Se reposer",
+      "hangul": "쉬다",
+      "ligne_source": 109
+    },
+    {
+      "id": "semaine-4-009",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Je veux manger",
+      "hangul": "먹고 싶어",
+      "ligne_source": 110
+    },
+    {
+      "id": "semaine-4-010",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Je veux dormir",
+      "hangul": "자고 싶어",
+      "ligne_source": 111
+    },
+    {
+      "id": "semaine-4-011",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Je veux me reposer",
+      "hangul": "쉬고 싶어",
+      "ligne_source": 112
+    },
+    {
+      "id": "semaine-4-012",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Je veux aller en Corée",
+      "hangul": "한국에 가고 싶어",
+      "ligne_source": 113
+    },
+    {
+      "id": "semaine-4-013",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Allons-y ensemble",
+      "hangul": "같이 가자",
+      "ligne_source": 114
+    },
+    {
+      "id": "semaine-4-014",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Tu y vas seul ?",
+      "hangul": "혼자 가?",
+      "ligne_source": 115
+    },
+    {
+      "id": "semaine-4-015",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Où tu vas ?",
+      "hangul": "어디 가?",
+      "ligne_source": 116
+    },
+    {
+      "id": "semaine-4-016",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Où es-tu ?",
+      "hangul": "어디야?",
+      "ligne_source": 117
+    },
+    {
+      "id": "semaine-4-017",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Ne partez pas",
+      "hangul": "가지 마세요",
+      "ligne_source": 118
+    },
+    {
+      "id": "semaine-4-018",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Lève-toi",
+      "hangul": "일어나",
+      "ligne_source": 119
+    },
+    {
+      "id": "semaine-4-019",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Tu me manques / Je veux te voir (familier)",
+      "hangul": "보고 싶어",
+      "ligne_source": 120
+    },
+    {
+      "id": "semaine-4-020",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Tu me manques (poli)",
+      "hangul": "보고 싶어요",
+      "ligne_source": 121
+    },
+    {
+      "id": "semaine-4-021",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "Tu m'as manqué",
+      "hangul": "보고 싶었어",
+      "ligne_source": 122
+    },
+    {
+      "id": "semaine-4-022",
+      "groupe": "semaine-4",
+      "intitule_source": "Semaine 4 — Verbes et phrases utiles",
+      "francais": "J'étais en ville aujourd'hui",
+      "hangul": "오늘 시내에 있었어",
+      "ligne_source": 123
+    },
+    {
+      "id": "semaine-5-001",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Maison",
+      "hangul": "집",
+      "ligne_source": 124
+    },
+    {
+      "id": "semaine-5-002",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Fenêtre",
+      "hangul": "창문",
+      "ligne_source": 125
+    },
+    {
+      "id": "semaine-5-003",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Chaise",
+      "hangul": "의자",
+      "ligne_source": 126
+    },
+    {
+      "id": "semaine-5-004",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Miroir",
+      "hangul": "거울",
+      "ligne_source": 127
+    },
+    {
+      "id": "semaine-5-005",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Brosse à dents",
+      "hangul": "칫솔",
+      "ligne_source": 128
+    },
+    {
+      "id": "semaine-5-006",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Dentifrice",
+      "hangul": "치약",
+      "ligne_source": 129
+    },
+    {
+      "id": "semaine-5-007",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Serviette",
+      "hangul": "수건",
+      "ligne_source": 130
+    },
+    {
+      "id": "semaine-5-008",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Savon",
+      "hangul": "비누",
+      "ligne_source": 131
+    },
+    {
+      "id": "semaine-5-009",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Sac",
+      "hangul": "가방",
+      "ligne_source": 132
+    },
+    {
+      "id": "semaine-5-010",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Porte",
+      "hangul": "문",
+      "ligne_source": 133
+    },
+    {
+      "id": "semaine-5-011",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Bureau (meuble)",
+      "hangul": "책상",
+      "ligne_source": 134
+    },
+    {
+      "id": "semaine-5-012",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Montre",
+      "hangul": "손목시계",
+      "ligne_source": 135
+    },
+    {
+      "id": "semaine-5-013",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Horloge",
+      "hangul": "시계",
+      "ligne_source": 136
+    },
+    {
+      "id": "semaine-5-014",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "École",
+      "hangul": "학교",
+      "ligne_source": 137
+    },
+    {
+      "id": "semaine-5-015",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Chemin",
+      "hangul": "길",
+      "ligne_source": 138
+    },
+    {
+      "id": "semaine-5-016",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Rue",
+      "hangul": "거리",
+      "ligne_source": 139
+    },
+    {
+      "id": "semaine-5-017",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Voiture",
+      "hangul": "차",
+      "ligne_source": 140
+    },
+    {
+      "id": "semaine-5-018",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Ciel",
+      "hangul": "하늘",
+      "ligne_source": 141
+    },
+    {
+      "id": "semaine-5-019",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Fleur",
+      "hangul": "꽃",
+      "ligne_source": 142
+    },
+    {
+      "id": "semaine-5-020",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Arbre",
+      "hangul": "나무",
+      "ligne_source": 143
+    },
+    {
+      "id": "semaine-5-021",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Livre",
+      "hangul": "책",
+      "ligne_source": 144
+    },
+    {
+      "id": "semaine-5-022",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Stylo",
+      "hangul": "펜",
+      "ligne_source": 145
+    },
+    {
+      "id": "semaine-5-023",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Vêtements",
+      "hangul": "옷",
+      "ligne_source": 146
+    },
+    {
+      "id": "semaine-5-024",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Pantalon",
+      "hangul": "바지",
+      "ligne_source": 147
+    },
+    {
+      "id": "semaine-5-025",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Jupe",
+      "hangul": "치마",
+      "ligne_source": 148
+    },
+    {
+      "id": "semaine-5-026",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Chaussures",
+      "hangul": "신발",
+      "ligne_source": 149
+    },
+    {
+      "id": "semaine-5-027",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "Chapeau",
+      "hangul": "모자",
+      "ligne_source": 150
+    },
+    {
+      "id": "semaine-5-028",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "1",
+      "hangul": "하나",
+      "ligne_source": 151
+    },
+    {
+      "id": "semaine-5-029",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "2",
+      "hangul": "둘",
+      "ligne_source": 152
+    },
+    {
+      "id": "semaine-5-030",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "3",
+      "hangul": "셋",
+      "ligne_source": 153
+    },
+    {
+      "id": "semaine-5-031",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "4",
+      "hangul": "넷",
+      "ligne_source": 154
+    },
+    {
+      "id": "semaine-5-032",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "5",
+      "hangul": "다섯",
+      "ligne_source": 155
+    },
+    {
+      "id": "semaine-5-033",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "6",
+      "hangul": "여섯",
+      "ligne_source": 156
+    },
+    {
+      "id": "semaine-5-034",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "7",
+      "hangul": "일곱",
+      "ligne_source": 157
+    },
+    {
+      "id": "semaine-5-035",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "8",
+      "hangul": "여덟",
+      "ligne_source": 158
+    },
+    {
+      "id": "semaine-5-036",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "9",
+      "hangul": "아홉",
+      "ligne_source": 159
+    },
+    {
+      "id": "semaine-5-037",
+      "groupe": "semaine-5",
+      "intitule_source": "Semaine 5 — Maison, objets, vêtements et nombres",
+      "francais": "10",
+      "hangul": "열",
+      "ligne_source": 160
+    },
+    {
+      "id": "expressions-kdrama-001",
+      "groupe": "expressions-kdrama",
+      "intitule_source": "Nouveaux mots et expressions — section distincte",
+      "francais": "Amour",
+      "hangul": "사랑",
+      "ligne_source": 161
+    },
+    {
+      "id": "expressions-kdrama-002",
+      "groupe": "expressions-kdrama",
+      "intitule_source": "Nouveaux mots et expressions — section distincte",
+      "francais": "Comment tu sais ?",
+      "hangul": "어떻게 알아",
+      "ligne_source": 162
+    },
+    {
+      "id": "expressions-kdrama-003",
+      "groupe": "expressions-kdrama",
+      "intitule_source": "Nouveaux mots et expressions — section distincte",
+      "francais": "C'est vrai (familier)",
+      "hangul": "맞아",
+      "ligne_source": 163
+    },
+    {
+      "id": "expressions-kdrama-004",
+      "groupe": "expressions-kdrama",
+      "intitule_source": "Nouveaux mots et expressions — section distincte",
+      "francais": "C'est vrai (poli)",
+      "hangul": "맞아요",
+      "ligne_source": 164
+    },
+    {
+      "id": "expressions-kdrama-005",
+      "groupe": "expressions-kdrama",
+      "intitule_source": "Nouveaux mots et expressions — section distincte",
+      "francais": "T'es fou !",
+      "hangul": "미쳤어",
+      "ligne_source": 165
+    }
+  ]
+}
